@@ -54,8 +54,5 @@ jobs:
         run: |
           notes_file=$RUNNER_TEMP/release-notes
           git for-each-ref --format='%(contents:body)' "refs/tags/$TAG" >"$notes_file"
-          if [ -s "$notes_file" ]; then
-            gh release create "$TAG" dist/* --verify-tag --notes-file "$notes_file"
-          else
-            gh release create "$TAG" dist/* --verify-tag --generate-notes
-          fi
+          [ -s "$notes_file" ] || git log -1 --format=%s "$TAG" >"$notes_file"
+          gh release create "$TAG" dist/* --verify-tag --notes-file "$notes_file"

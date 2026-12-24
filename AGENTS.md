@@ -6,8 +6,8 @@ Org defaults for Totative, a software security research group: the public profil
 
 - `profile/README.md` and `profile/assets/`: the profile, wordmark and mark (light and dark), the avatar, and social cards for each repo.
 - `SECURITY.md`: how to report to Totative. `DISCLOSURE.md`: how Totative reports bugs in software it does not own (private report, 14 days to hear back or hand to CERT/CC, publish at 90 days or 30 days after a fix). `CONTRIBUTING.md`: default for repos without their own.
-- `.github/workflows/release-source.yml`: reusable (`workflow_call`) release build for SLSA v1 Build Level 3. It runs `git archive`, makes an SBOM, attests, and publishes; callers pin it by commit SHA. `codeql.yml`, `dependency-review.yml`, `scorecard.yml`, `.github/dependabot.yml`, `ISSUE_TEMPLATE/`.
-- `lefthook.yml` and `.gitleaks.toml`: the canonical copies every Totative repo commits as they are.
+- `.github/workflows/release-source.yml`: reusable (`workflow_call`) release build for SLSA v1 Build Level 3. It runs `git archive`, makes an SBOM, attests, and publishes; callers pin it by commit SHA. `codeql.yml`, `dependency-review.yml`, `scorecard.yml`, `ISSUE_TEMPLATE/`.
+- `lefthook.yml` and `.gitleaks.toml`: the pre-commit secret scan every Totative repo commits as it is. `canon verify` checks `.gitleaks.toml`.
 
 ## Gate
 
@@ -16,5 +16,5 @@ Org defaults for Totative, a software security research group: the public profil
 ## Invariants
 
 - Changing `release-source.yml` changes the signer of every release's provenance. Callers pin a SHA, so update `repo-template` and each caller's pin in follow-up commits.
-- Do not edit `lefthook.yml` or `.gitleaks.toml` here without propagating to every Totative repo.
+- Do not edit `lefthook.yml` here without propagating to every Totative repo.
 - Public repo: no unreleased research, no names of targets under embargo.
